@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Font families - managed by theme system */
+    --font-primary: 'Inter, system-ui, sans-serif';
+    --font-heading: 'Inter, system-ui, sans-serif';
+    --font-mono: 'JetBrains Mono, Consolas, monospace';
+    
+    /* Tailwind default fonts */
+    --font-sans: var(--font-primary);
+    --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    /* Colors are now dynamically loaded from theme configuration */
+    /* Default values - will be overridden by themeManager */
+    --background: 0 0% 12%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 16%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 77% 56%;
+    --primary-glow: 0 77% 66%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 22%;
+    --secondary-foreground: 0 0% 85%;
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 45 100% 50%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 28%;
+    --input: 0 0% 24%;
+    --ring: 0 100% 50%;
+    --radius: 0.75rem;
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-dark: linear-gradient(180deg, hsl(0 0% 12%), hsl(0 0% 8%));
+    --gradient-light: linear-gradient(180deg, hsl(0 0% 98%), hsl(0 0% 95%));
+    --gradient-accent: linear-gradient(90deg, hsl(var(--accent)), hsl(45 100% 60%));
+
+    /* Light theme variants */
+    --background-light: 0 0% 98%;
+    --foreground-light: 0 0% 10%;
+    --card-light: 0 0% 100%;
+    --border-light: 0 0% 90%;
+    --muted-foreground-light: 0 0% 25%;
+
+    /* Racing effects */
+    --shadow-glow: 0 0 40px hsl(var(--primary) / 0.4);
+    --shadow-elegant: 0 10px 30px -10px hsl(var(--primary) / 0.3);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 14%;
+    --sidebar-foreground: 0 0% 85%;
+    --sidebar-primary: 0 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 18%;
+    --sidebar-accent-foreground: 0 0% 85%;
+    --sidebar-border: 0 0% 24%;
+    --sidebar-ring: 0 100% 50%;
+  }
+
+  .dark {
+    /* Already perfect for dark racing theme */
+    --background: 0 0% 6%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 77% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 0 0% 85%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 45 100% 50%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 16%;
+    --ring: 0 100% 50%;
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 85%;
+    --sidebar-primary: 0 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 0 0% 85%;
+    --sidebar-border: 0 0% 16%;
+    --sidebar-ring: 0 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-size: 14px; /* Reduced from default 16px */
+  }
+}

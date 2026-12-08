@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Debug</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: hsl(var(--background, 220 13% 9%));
+            color: hsl(var(--foreground, 0 0% 98%));
+        }
+        .test-box {
+            padding: 20px;
+            margin: 10px 0;
+            border: 1px solid hsl(var(--border, 215 28% 17%));
+            background: hsl(var(--card, 220 13% 13%));
+        }
+        .primary-text {
+            color: hsl(var(--primary, 0 84% 60%));
+        }
+    </style>
+</head>
+<body>
+    <h1>Theme System Debug</h1>
+    
+    <div class="test-box">
+        <h2 class="primary-text">CSS Variables Test</h2>
+        <p>Background should be dark, text should be light</p>
+        <p class="primary-text">This text should be primary color</p>
+    </div>
+
+    <div id="css-vars"></div>
+
+    <script type="module">
+        import themeManager from './src/utils/themeManager.js';
+        
+        // Test theme loading
+        console.log('Current theme:', themeManager.getCurrentTheme());
+        
+        // Display CSS variables
+        const root = document.documentElement;
+        const cssVarsDiv = document.getElementById('css-vars');
+        
+        const vars = [
+            '--primary', '--background', '--foreground', '--card', '--border'
+        ];
+        
+        let html = '<h3>CSS Variables:</h3><ul>';
+        vars.forEach(varName => {
+            const value = getComputedStyle(root).getPropertyValue(varName);
+            html += `<li><strong>${varName}:</strong> ${value || 'NOT SET'}</li>`;
+        });
+        html += '</ul>';
+        
+        cssVarsDiv.innerHTML = html;
+        
+        // Test theme switching
+        window.testTheme = (themeName) => {
+            themeManager.applyTheme(themeName);
+            location.reload();
+        };
+        
+        console.log('Available themes:', Object.keys(themeManager.getAvailableThemes()));
+    </script>
+    
+    <button onclick="testTheme('blue')">Test Blue Theme</button>
+    <button onclick="testTheme('green')">Test Green Theme</button>
+    <button onclick="testTheme('vivian')">Test Red Theme</button>
+</body>
+</html>
