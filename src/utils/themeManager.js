@@ -14,14 +14,7 @@ class ThemeManager {
    * Initialize theme manager
    */
   init() {
-    // Ensure DOM is ready before applying theme
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', () => {
-        this.applyTheme(this.currentTheme);
-      });
-    } else {
-      this.applyTheme(this.currentTheme);
-    }
+    this.loadSavedTheme();
   }
 
   /**
@@ -31,7 +24,7 @@ class ThemeManager {
   applyTheme(themeName) {
     if (!colorThemes[themeName]) {
       console.warn(`Theme "${themeName}" not found. Using default theme.`);
-      themeName = 'vivian';
+      themeName = ACTIVE_THEME;
     }
 
     console.log(`Applying theme: ${themeName}`);
@@ -96,9 +89,7 @@ class ThemeManager {
    */
   loadSavedTheme() {
     const savedTheme = localStorage.getItem('selectedTheme');
-    if (savedTheme && colorThemes[savedTheme]) {
-      this.applyTheme(savedTheme);
-    }
+    this.applyTheme(Object.hasOwn(colorThemes, savedTheme) ? savedTheme : ACTIVE_THEME);
   }
 
   /**

@@ -2,7 +2,56 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import ThemeSelector from './ThemeSelector';
+
+const productGroups = [
+  [
+    { name: 'Telescopic Conveyor', href: '/telescopic-conveyor' },
+    { name: 'Truck Loading Conveyor', href: '/truck-loader' },
+    { name: 'Bag Stacker Conveyor', href: '/bag-stacker' },
+    { name: 'Mobile Conveyor', href: '/mobile-conveyor' },
+    { name: 'Multi Utility Conveyor', href: '/multi-utility-conveyor' },
+    { name: 'Bag Diverter Conveyor', href: '/bag-diverter' },
+  ],
+  [
+    { name: 'Incline Decline Conveyor', href: '/incline-decline-conveyor' },
+    { name: 'Trough Belt Conveyor', href: '/trough-conveyor' },
+    { name: 'Butterfly Conveyor', href: '/butterfly-conveyor' },
+    { name: 'Overhead Conveyor', href: '/overhead-conveyors' },
+    { name: 'Gravity Chute Conveyor', href: '/gravity-chute-conveyor' },
+    { name: 'Stainless Steel Spiral Gravity Chute', href: '/spiral-gravity-chute' },
+  ],
+  [
+    { name: 'Slat Chain Conveyor', href: '/chain-conveyor' },
+    { name: 'Bucket Elevator', href: '/bucket-elevator' },
+    { name: 'Vertical Conveyor', href: '/vertical-conveyor' },
+    { name: 'Screw Conveyor', href: '/screw-conveyor' },
+    { name: 'Wagon Loading Conveyor', href: '/wagon-loading-unloading' },
+    { name: 'Overband Magnetic Separator', href: '/overband-magnetic-separator' },
+  ],
+  [
+    { name: 'Tractor Conveyor', href: '/tractor-conveyor' },
+    { name: 'Barge Conveyor', href: '/barge-conveyor' },
+    { name: 'Crushing & Screen Plant', href: '/crushing-screening-plant' },
+  ],
+];
+
+function ProductMenu({ onSelect }) {
+  return (
+    <div className="grid gap-4 p-3 lg:grid-cols-4 lg:gap-0 lg:p-5">
+      {productGroups.map(links => (
+        <ul key={links[0].href} className="border-t border-border pt-3 first:border-0 first:pt-0 lg:border-l lg:border-t-0 lg:px-3 lg:pt-0">
+          {links.map(link => (
+            <li key={link.href}>
+              <a href={link.href} onClick={onSelect} className="block rounded-md px-2 py-2 text-base font-medium text-foreground hover:bg-primary/10 hover:text-primary focus-visible:text-primary lg:text-sm">
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  );
+}
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -29,38 +78,7 @@ const Navbar = () => {
     }
   }, [openDropdown]);
 
-  const productLinks = [
-    // Column 1
-    { name: 'Telescopic Conveyor', href: '/telescopic-conveyor' },
-    { name: 'Multi Utility Conveyor', href: '/multi-utility-conveyor' },
-    { name: 'Tractor Conveyor', href: '/tractor-conveyor' },
-    { name: 'Stainless Steel Spiral Gravity Chute', href: '/spiral-gravity-chute' },
-    { name: 'Gravity Chute Conveyor', href: '/gravity-chute-conveyor' },
-    
-    // Column 2
-    { name: 'Mobile Conveyor', href: '/mobile-conveyor' },
-    { name: 'Incline Decline Belt Conveyor', href: '/incline-decline-conveyor' },
-    { name: 'Wagon Loading / Unloading', href: '/wagon-loading-unloading' },
-    { name: 'Crushing & Screening Plant', href: '/crushing-screening-plant' },
-    { name: ' Slat Chain Conveyor', href: '/chain-conveyor' },
-    
-    // Column 3
-    { name: 'Truck Loader', href: '/truck-loader' },
-    { name: 'Vertical Conveyor', href: '/vertical-conveyor' },
-    { name: 'Barge Conveyor', href: '/barge-conveyor' },
-    { name: 'Overband Magnetic Separator', href: '/overband-magnetic-separator' },
-    { name: 'Bag Diverter', href: '/bag-diverter' },
-    
-    // Column 4
-    { name: 'Bag Stacker', href: '/bag-stacker' },
-    { name: 'Trough Conveyor', href: '/trough-conveyor' },
-    { name: 'Screw Conveyors', href: '/screw-conveyor' },
-    { name: 'Bucket Elevator', href: '/bucket-elevator' },
-    { name: 'Overhead Conveyors', href: '/overhead-conveyors' },
-    { name: 'Butterfly Conveyor', href: '/butterfly-conveyor' },
-  ];
-
-    const videoLinks = [
+  const videoLinks = [
     // Column 1
     { name: 'Telescopic Conveyor', href: '/telescopic-conveyor-videos' },
     { name: 'Multi Utility Conveyor', href: '/multiutility-conveyor-videos' },
@@ -106,7 +124,7 @@ const Navbar = () => {
   const navItems = [
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
-    { name: 'Products', dropdown: productLinks },
+    { name: 'Products', groups: productGroups },
     { name: 'Videos', dropdown: videoLinks },
     { name: 'Pricing', dropdown: pricingLinks },
     { name: 'Blog', href: '/blog' },
@@ -130,15 +148,16 @@ const Navbar = () => {
           <div className="hidden lg:block">
             <div className="ml-4 flex items-center space-x-4">
               {navItems.map((item) =>
-  item.dropdown ? (
-    <div key={item.name} className="relative group inline-block">
+  item.groups || item.dropdown ? (
+    <div key={item.name} className={`group inline-block ${item.groups ? '' : 'relative'}`}>
       <button className="text-foreground hover:text-[#E93535] transition-colors duration-300 px-2 py-2 text-sm font-medium flex items-center whitespace-nowrap">
         {item.name}
         <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
       </button>
-      <div className={`absolute left-1/2 transform -translate-x-1/2 ${item.name === 'Products' ? 'w-[960px]' : item.name === 'Videos' ? 'w-[720px]' : 'w-[480px]'} mt-2 bg-background border border-border rounded-lg shadow-lg opacity-0 group-hover:opacity-100 group-hover:visible invisible transition-all duration-200 z-50`}>
-        <div className={`grid ${item.name === 'Products' ? 'grid-cols-4' : item.name === 'Videos' ? 'grid-cols-3' : 'grid-cols-2'} gap-1 p-6`}>
-          {(item.name === 'Products' ? productLinks : item.name === 'Videos' ? videoLinks : item.name === 'Conveyor Guide' ? conveyorGuideLinks : pricingLinks).map((link) => (
+      <div className={`absolute left-1/2 transform -translate-x-1/2 ${item.groups ? 'w-[calc(100%-2rem)] max-w-5xl max-h-[calc(100dvh-5rem)] overflow-y-auto' : item.name === 'Videos' ? 'w-[720px]' : 'w-[480px]'} bg-background border border-border rounded-lg shadow-lg opacity-0 group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible invisible transition-all duration-200 z-50`}>
+        {item.groups ? <ProductMenu /> : (
+        <div className={`grid ${item.name === 'Videos' ? 'grid-cols-3' : 'grid-cols-2'} gap-1 p-6`}>
+          {item.dropdown.map((link) => (
             <a
               key={link.name}
               href={link.href}
@@ -148,6 +167,7 @@ const Navbar = () => {
             </a>
           ))}
         </div>
+        )}
       </div>
     </div>
   ) : (
@@ -176,6 +196,8 @@ const Navbar = () => {
           {/* Mobile menu button */}
           <div className="lg:hidden">
             <Button
+              aria-label={isMenuOpen ? 'Close navigation' : 'Open navigation'}
+              aria-expanded={isMenuOpen}
               variant="ghost"
               size="icon"
               onClick={() => {
@@ -191,20 +213,23 @@ const Navbar = () => {
 
       {/* Mobile Navigation */}
       {isMenuOpen && (
-        <div className="md:hidden bg-card/95 backdrop-blur-lg border-b border-border">
+        <div className="lg:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain bg-card/95 backdrop-blur-lg border-b border-border">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             {navItems.map((item) =>
-  item.dropdown ? (
+  item.groups || item.dropdown ? (
     <div key={item.name} className="relative">
       <button
         className="w-full text-left text-foreground hover:text-[#E93535] block px-3 py-2 text-base font-medium transition-colors duration-300 flex items-center justify-between"
+        aria-expanded={openDropdown === item.name}
         onClick={() => setOpenDropdown((open) => (open === item.name ? null : item.name))}
       >
         {item.name}
         <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
       </button>
       {/* Dropdown for mobile */}
-      {openDropdown === item.name && (
+      {openDropdown === item.name && (item.groups ? (
+        <ProductMenu onSelect={() => setIsMenuOpen(false)} />
+      ) : (
         <div className="relative">
           <div 
             id={`dropdown-${item.name}`}
@@ -212,7 +237,7 @@ const Navbar = () => {
             onScroll={() => handleScroll(item.name)}
             onLoad={() => handleScroll(item.name)}
           >
-            {(item.name === 'Products' ? productLinks : item.name === 'Videos' ? videoLinks : item.name === 'Conveyor Guide' ? conveyorGuideLinks : pricingLinks).map((link) => (
+            {item.dropdown.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
@@ -254,7 +279,7 @@ const Navbar = () => {
             </button>
           )}
         </div>
-      )}
+      ))}
     </div>
   ) : (
     <a

@@ -4,10 +4,7 @@ import './index.css'
 import App from './App.jsx'
 
 // Import and initialize theme manager
-import themeManager from './utils/themeManager.js'
-
-// Load saved theme or apply default theme
-themeManager.loadSavedTheme()
+import './utils/themeManager.js'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

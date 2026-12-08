@@ -24,8 +24,12 @@ const BlogTemplate = ({
         <div className="mb-8">
           <span className="text-brand text-sm font-medium">{category}</span>
           <span className="text-text-muted mx-2">•</span>
-          <span className="text-text-muted text-sm">{publishDate}</span>
-          <span className="text-text-muted mx-2">•</span>
+          {publishDate && (
+            <>
+              <span className="text-text-muted text-sm">{publishDate}</span>
+              <span className="text-text-muted mx-2">•</span>
+            </>
+          )}
           <span className="text-text-muted text-sm">{readTime} min read</span>
         </div>
 

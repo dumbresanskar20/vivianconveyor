@@ -49,6 +49,8 @@ import {
 
 // Import blog pages
 import BlogIndex from '@/pages/blog/BlogIndex';
+import ConveyorGuide from './pages/blog/ConveyorGuide';
+import { conveyorGuides } from './data/conveyorGuides';
 import { BestConveyorManufacturersPune, MobileConveyors, TruckLoaderConveyor, TelescopicConveyorBlog, PaperBundleRollTruckLoadingConveyor, GasCylinderLoadingConveyors, GypsumPlasterBagStackerConveyors, SugarBagsStackerConveyors, CorrugatedBoxConveyorBagStacker, WheatBagStackersConveyor, AppleBoxesBagStackerConveyors, RiceBranBagsStackerConveyors, SoybeanBagsStackerConveyors, GelatineEdibleBagMobileConveyors, DalBesanBagsMobileConveyors, SpicesBagMobileConveyors, DetergentBagsMobileConveyors, MaidaBagsTelescopicConveyor, ElectronicAppliancesBoxesTelescopicConveyor, PharmaProductsTelescopicConveyors, FishFeedTelescopicConveyors, IceCreamTelescopicConveyor, SoapTelescopicConveyors, AnimalFeedBagsTelescopicConveyor, FertilizerBagTelescopicConveyor, DocOilCakeTruckLoaderConveyors, OilTinTruckLoaderConveyors, PaintBagsTruckLoaderConveyors, RumBottleBoxesCarryingConveyors, FabricRollsLoadingConveyor, OverbandMagneticSeparatorBlog, FRPChuteBlog, MultiUtilityConveyorBlog, ChuteConveyorBlog, CementBagLoadingConveyor, BarbedWireBundleCarryingConveyors, PolymerBagCarryingConveyors, MaizeFlourBagsTruckLoaderConveyor, WhiskeyBottleBoxTruckLoadingConveyors, BriquetteConveyor, ColdStorageConveyor, WarehouseBagStackingDeStackingConveyor, WarehouseGroundToMezzanineConveyor, WagonRailcarLoadingUnloadingConveyor, TelescopicConveyorSystems, BulkMaterialHandlingConveyorMining, IndiaSemiMechanization, HydraulicConveyor, CoalConveyor, CementConveyor, BottleConveyorSystemRequirements, GrainConveyor, CalculationOfWagonLoadingUnloading, WagonLoading, BagConveyor, KilnBrickConveyor, TruckLoadingConveyorsEfficiencyBlog, LPGGasCylinderLoadingConveyorBlog, AIBagCountingSystemBlog, FlexibleScrewConveyorBlog } from './pages/blog';
 import { HelmetProvider } from 'react-helmet-async';
 
@@ -99,6 +101,9 @@ function App() {
           
           {/* Blog routes */}
           <Route path="/blog" element={<BlogIndex />} />
+          {conveyorGuides.map(guide => (
+            <Route key={guide.slug} path={guide.slug} element={<ConveyorGuide guide={guide} />} />
+          ))}
           <Route path="2025/05/02/best-conveyor-manufacturers-in-pune" element={<BestConveyorManufacturersPune />} />
           <Route path="/2025/04/09/truck-loader-conveyor" element={<TruckLoaderConveyor />} />
           <Route path="/2025/04/09/mobile-conveyors" element={<MobileConveyors />} />

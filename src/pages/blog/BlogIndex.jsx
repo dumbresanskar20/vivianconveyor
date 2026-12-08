@@ -4,15 +4,9 @@ import Navbar from '../../components/Navbar';
 import VideoPlayer from '../../components/VideoPlayer';
 import BlogCTA from '../../components/BlogCTA';
 import Footer from '../../components/Footer';
+import { conveyorGuides } from '../../data/conveyorGuides';
 
-const BlogIndex = () => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [currentPage, setCurrentPage] = useState(1);
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  const postsPerPage = 9;
-
-  // Blog data - Starting fresh
-  const blogPosts = [
+const archivedPosts = [
   {
     "id": 1,
     "title": "Kiln bricks conveyor",
@@ -1094,7 +1088,14 @@ const BlogIndex = () => {
   }
 ];
 
-   const categories = ['All', ...new Set(blogPosts.map(post => post.category))];
+const blogPosts = [...conveyorGuides, ...archivedPosts.reverse()];
+const categories = ['All', ...new Set(blogPosts.map(post => post.category))];
+
+const BlogIndex = () => {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const postsPerPage = 9;
 
   // Filter and search posts
   const filteredPosts = useMemo(() => {
@@ -1104,7 +1105,7 @@ const BlogIndex = () => {
                            post.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
       const matchesCategory = selectedCategory === 'All' || post.category === selectedCategory;
       return matchesSearch && matchesCategory;
-    }).reverse();
+    });
   }, [searchTerm, selectedCategory]);
 
   // Pagination logic
