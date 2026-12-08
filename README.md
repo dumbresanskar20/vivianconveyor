@@ -64,6 +64,15 @@ This project is built with:
 
 Simply open [Lovable](https://lovable.dev/projects/80764faa-c339-4f9c-aa95-31cc22c1f80c) and click on Share -> Publish.
 
+### Deploy on Vercel
+
+1. Push this repository to GitHub, GitLab, or Bitbucket.
+2. Import the repository in Vercel.
+3. Vercel will detect Vite and use `vercel.json` automatically:
+   - Build command: `npm run build`
+   - Output directory: `dist`
+4. Deploy. The rewrite in `vercel.json` sends React Router paths to `index.html`.
+
 ## Can I connect a custom domain to my Lovable project?
 
 Yes, you can!
