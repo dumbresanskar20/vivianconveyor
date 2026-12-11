@@ -38,30 +38,30 @@ const productGroups = [
 const videoGroups = [
   [
     { name: 'Telescopic Conveyor', href: '/telescopic-conveyor-videos' },
-    { name: 'Truck Loader', href: '/truck-loader-videos' },
-    { name: 'Bag Stacker', href: '/bag-stacker-videos' },
+    { name: 'Truck Loading Conveyor', href: '/truck-loader-videos' },
+    { name: 'Bag Stacker Conveyor', href: '/bag-stacker-videos' },
     { name: 'Mobile Conveyor', href: '/mobile-conveyor-videos' },
     { name: 'Multi Utility Conveyor', href: '/multiutility-conveyor-videos' },
-    { name: 'Bag Diverter', href: '/bag-diverter-videos' },
+    { name: 'Bag Diverter Conveyor', href: '/bag-diverter-videos' },
   ],
   [
     { name: 'Incline Decline Conveyor', href: '/incline-decline-conveyor-videos' },
-    { name: 'Trough Conveyor', href: '/trough-conveyor-videos' },
+    { name: 'Trough Belt Conveyor', href: '/trough-conveyor-videos' },
     { name: 'Butterfly Conveyor', href: '/butterfly-conveyor-videos' },
     { name: 'Overhead Conveyor', href: '/overhead-conveyor-videos' },
     { name: 'Gravity Chute Conveyor', href: '/gravity-chute-conveyor-videos' },
-    { name: 'SS Spiral Gravity Chute', href: '/stainless-steel-spiral-gravity-chute-videos' },
+    { name: 'Stainless Steel Spiral Gravity Chute', href: '/stainless-steel-spiral-gravity-chute-videos' },
   ],
   [
     { name: 'Slat Chain Conveyor', href: '/slat-chain-conveyor-videos' },
     { name: 'Bucket Elevator', href: '/bucket-elevator-videos' },
     { name: 'Vertical Conveyor', href: '/vertical-conveyor-videos' },
-    { name: 'Wagon Loading/Unloading', href: '/wagon-loading-unloading-videos' },
+    { name: 'Wagon Loading Conveyor', href: '/wagon-loading-unloading-videos' },
     { name: 'Overband Magnetic Separator', href: '/overband-magnetic-separator-videos' },
   ],
   [
     { name: 'Tractor Conveyor', href: '/tractor-conveyor-videos' },
-    { name: 'Barge/Ship Loading', href: '/barge-ship-loading-videos' },
+    { name: 'Barge Conveyor', href: '/barge-ship-loading-videos' },
     { name: 'Other Conveyor', href: '/other-conveyor-videos' },
   ],
 ];
