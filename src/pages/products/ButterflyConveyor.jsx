@@ -199,7 +199,9 @@ const ButterflyConveyor = () => {
             "https://vivianconveyors.in/wp-content/uploads/2025/11/Butterfly-Conveyor-001-1.mp4",
             "https://vivianconveyors.in/wp-content/uploads/2025/11/Butterfly-Conveyor.mp4",
             "https://vivianconveyors.in/wp-content/uploads/2025/11/Butterfly-Conveyor--Multi-Utility.mp4",
-            "https://vivianconveyors.in/wp-content/uploads/2026/10/Butterfly-conveyor-1.mp4"
+            "https://vivianconveyors.in/wp-content/uploads/2026/10/Butterfly-conveyor-1.mp4",
+            "/videos/butterfly-conveyor-video-1.mp4",
+            "/videos/butterfly-conveyor-video-2.mp4"
           ]}
           title="Product Videos"
           subtitle="Watch our butterfly conveyors in action for efficient material sorting and distribution"
