@@ -246,6 +246,8 @@ const VideoGallery = () => {
       description: 'Specialized butterfly conveyors for unique material handling requirements.',
       videos: [
         'https://vivianconveyors.in/wp-content/uploads/2026/10/Butterfly-conveyor-1.mp4',
+        '/videos/butterfly-conveyor-video-1.mp4',
+        '/videos/butterfly-conveyor-video-2.mp4',
       ],
     },
     'barge-ship-loading': {
