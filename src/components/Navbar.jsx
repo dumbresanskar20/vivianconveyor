@@ -35,10 +35,41 @@ const productGroups = [
   ],
 ];
 
-function ProductMenu({ onSelect }) {
+const videoGroups = [
+  [
+    { name: 'Telescopic Conveyor', href: '/telescopic-conveyor-videos' },
+    { name: 'Truck Loader', href: '/truck-loader-videos' },
+    { name: 'Bag Stacker', href: '/bag-stacker-videos' },
+    { name: 'Mobile Conveyor', href: '/mobile-conveyor-videos' },
+    { name: 'Multi Utility Conveyor', href: '/multiutility-conveyor-videos' },
+    { name: 'Bag Diverter', href: '/bag-diverter-videos' },
+  ],
+  [
+    { name: 'Incline Decline Conveyor', href: '/incline-decline-conveyor-videos' },
+    { name: 'Trough Conveyor', href: '/trough-conveyor-videos' },
+    { name: 'Butterfly Conveyor', href: '/butterfly-conveyor-videos' },
+    { name: 'Overhead Conveyor', href: '/overhead-conveyor-videos' },
+    { name: 'Gravity Chute Conveyor', href: '/gravity-chute-conveyor-videos' },
+    { name: 'SS Spiral Gravity Chute', href: '/stainless-steel-spiral-gravity-chute-videos' },
+  ],
+  [
+    { name: 'Slat Chain Conveyor', href: '/slat-chain-conveyor-videos' },
+    { name: 'Bucket Elevator', href: '/bucket-elevator-videos' },
+    { name: 'Vertical Conveyor', href: '/vertical-conveyor-videos' },
+    { name: 'Wagon Loading/Unloading', href: '/wagon-loading-unloading-videos' },
+    { name: 'Overband Magnetic Separator', href: '/overband-magnetic-separator-videos' },
+  ],
+  [
+    { name: 'Tractor Conveyor', href: '/tractor-conveyor-videos' },
+    { name: 'Barge/Ship Loading', href: '/barge-ship-loading-videos' },
+    { name: 'Other Conveyor', href: '/other-conveyor-videos' },
+  ],
+];
+
+function GroupedMenu({ groups, onSelect }) {
   return (
     <div className="grid gap-4 p-3 lg:grid-cols-4 lg:gap-0 lg:p-5">
-      {productGroups.map(links => (
+      {groups.map(links => (
         <ul key={links[0].href} className="border-t border-border pt-3 first:border-0 first:pt-0 lg:border-l lg:border-t-0 lg:px-3 lg:pt-0">
           {links.map(link => (
             <li key={link.href}>
@@ -78,29 +109,6 @@ const Navbar = () => {
     }
   }, [openDropdown]);
 
-  const videoLinks = [
-    { name: 'Telescopic Conveyor', href: '/telescopic-conveyor-videos' },
-    { name: 'Truck Loader', href: '/truck-loader-videos' },
-    { name: 'Bag Stacker', href: '/bag-stacker-videos' },
-    { name: 'Mobile Conveyor', href: '/mobile-conveyor-videos' },
-    { name: 'Multi Utility Conveyor', href: '/multiutility-conveyor-videos' },
-    { name: 'Bag Diverter', href: '/bag-diverter-videos' },
-    { name: 'Incline Decline Conveyor', href: '/incline-decline-conveyor-videos' },
-    { name: 'Trough Conveyor', href: '/trough-conveyor-videos' },
-    { name: 'Butterfly Conveyor', href: '/butterfly-conveyor-videos' },
-    { name: 'Overhead Conveyor', href: '/overhead-conveyor-videos' },
-    { name: 'Gravity Chute Conveyor', href: '/gravity-chute-conveyor-videos' },
-    { name: 'SS Spiral Gravity Chute', href: '/stainless-steel-spiral-gravity-chute-videos' },
-    { name: 'Slat Chain Conveyor', href: '/slat-chain-conveyor-videos' },
-    { name: 'Bucket Elevator', href: '/bucket-elevator-videos' },
-    { name: 'Vertical Conveyor', href: '/vertical-conveyor-videos' },
-    { name: 'Wagon Loading/Unloading', href: '/wagon-loading-unloading-videos' },
-    { name: 'Overband Magnetic Separator', href: '/overband-magnetic-separator-videos' },
-    { name: 'Tractor Conveyor', href: '/tractor-conveyor-videos' },
-    { name: 'Barge/Ship Loading', href: '/barge-ship-loading-videos' },
-    { name: 'Other Conveyor', href: '/other-conveyor-videos' },
-  ];
-
   const pricingLinks = [
     { name: 'Telescopic Conveyor Price', href: '/telescopic-conveyor-price' },
     { name: 'Truck Loader Price', href: '/truck-loader-price' },
@@ -118,7 +126,7 @@ const Navbar = () => {
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
     { name: 'Products', groups: productGroups },
-    { name: 'Videos', dropdown: videoLinks },
+    { name: 'Videos', groups: videoGroups },
     { name: 'Pricing', dropdown: pricingLinks },
     { name: 'Blog', href: '/blog' },
     { name: 'Conveyor Guide', dropdown: conveyorGuideLinks },
@@ -147,9 +155,9 @@ const Navbar = () => {
         {item.name}
         <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
       </button>
-      <div className={`absolute left-1/2 transform -translate-x-1/2 ${item.groups ? 'w-[calc(100%-2rem)] max-w-5xl max-h-[calc(100dvh-5rem)] overflow-y-auto' : item.name === 'Videos' ? 'w-[720px]' : 'w-[480px]'} bg-background border border-border rounded-lg shadow-lg opacity-0 group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible invisible transition-all duration-200 z-50`}>
-        {item.groups ? <ProductMenu /> : (
-        <div className={`grid ${item.name === 'Videos' ? 'grid-cols-3' : 'grid-cols-2'} gap-1 p-6`}>
+      <div className={`absolute left-1/2 transform -translate-x-1/2 ${item.groups ? 'w-[calc(100%-2rem)] max-w-5xl max-h-[calc(100dvh-5rem)] overflow-y-auto' : 'w-[480px]'} bg-background border border-border rounded-lg shadow-lg opacity-0 group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible invisible transition-all duration-200 z-50`}>
+        {item.groups ? <GroupedMenu groups={item.groups} /> : (
+        <div className="grid grid-cols-2 gap-1 p-6">
           {item.dropdown.map((link) => (
             <a
               key={link.name}
@@ -221,7 +229,7 @@ const Navbar = () => {
       </button>
       {/* Dropdown for mobile */}
       {openDropdown === item.name && (item.groups ? (
-        <ProductMenu onSelect={() => setIsMenuOpen(false)} />
+        <GroupedMenu groups={item.groups} onSelect={() => setIsMenuOpen(false)} />
       ) : (
         <div className="relative">
           <div 
